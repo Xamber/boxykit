@@ -1,75 +1,93 @@
 /*
- * Input: a one-line text field. Muted: no line, a light fill, for filters and search in toolbars.
- * With an icon: a span around the input holds the icon inside it, on the left.
- * Small and tiny: the small text in a lower box, for toolbars and table rows. The heights are the control tokens.
+ * Input: a one-line text field, the value on a line like a LabelRow's, flush with the label over it.
+ * Focus lays the yellow bar on the line; invalid turns it red. Muted: a light fill and no line, for search and
+ * filters in toolbars. With an icon: a span around the input holds the icon inside it, on the left.
+ * Small and tiny: the small text in a lower field, for toolbars and table rows. The heights are the control tokens.
  */
 @layer boxy.components {
   .boxy-input {
+    /* How far the text sits in from the edge: none on the line, some in the muted fill. */
+    --boxy-input-inset: 0px;
+
     width: 100%;
     height: var(--boxy-control);
-    padding: 0 var(--boxy-space-4);
-    border: var(--boxy-border);
+    padding: 0 var(--boxy-input-inset);
     border-radius: var(--boxy-radius-button);
-    background: var(--boxy-bg);
+    background: transparent;
+    box-shadow: var(--boxy-field-line);
     font-size: var(--boxy-font-size);
     line-height: var(--boxy-line-height);
     appearance: none;
-    transition:
-      border-color var(--boxy-duration),
-      box-shadow var(--boxy-duration);
+    transition: box-shadow var(--boxy-duration);
   }
 
   .boxy-input::placeholder {
     color: var(--boxy-muted);
   }
 
+  .boxy-input:hover:where(:not(.boxy-input-muted)) {
+    box-shadow: var(--boxy-field-line-hover);
+  }
+
   .boxy-input:focus {
     outline: none;
-    border-color: var(--boxy-accent);
-    box-shadow: var(--boxy-ring);
+    box-shadow: var(--boxy-field-line-focus);
+  }
+
+  .boxy-input[aria-invalid="true"] {
+    box-shadow: var(--boxy-field-line-invalid);
+  }
+
+  .boxy-input[aria-invalid="true"]:focus {
+    box-shadow: var(--boxy-field-line-invalid-focus);
   }
 
   .boxy-input:disabled {
     cursor: default;
     opacity: var(--boxy-opacity-disabled);
+    box-shadow: var(--boxy-field-line);
   }
 
-  .boxy-input[aria-invalid="true"] {
-    border-color: var(--boxy-danger);
-  }
-
+  /* The line only comes with focus or a mistake. */
   .boxy-input-muted {
-    border-color: transparent;
+    --boxy-input-inset: var(--boxy-space-3);
+
     background: var(--boxy-fill);
+    box-shadow: none;
   }
 
   .boxy-input-small {
     height: var(--boxy-control-small);
-    padding: 0 var(--boxy-space-3);
     font-size: var(--boxy-font-size-small);
     line-height: var(--boxy-line-height-small);
   }
 
   .boxy-input-tiny {
     height: var(--boxy-control-tiny);
-    padding: 0 var(--boxy-space-2);
     font-size: var(--boxy-font-size-small);
     line-height: var(--boxy-line-height-small);
   }
 
   .boxy-input-with-icon {
+    --boxy-input-inset: 0px;
+
     position: relative;
     display: flex;
     font-size: var(--boxy-font-size);
   }
 
+  .boxy-input-with-icon:has(> .boxy-input-muted) {
+    --boxy-input-inset: var(--boxy-space-3);
+  }
+
   .boxy-input-with-icon > .boxy-icon {
     position: absolute;
     top: 50%;
-    left: var(--boxy-space-4);
+    left: var(--boxy-input-inset);
     color: var(--boxy-muted);
     pointer-events: none;
     translate: 0 -50%;
+    transition: color var(--boxy-duration);
   }
 
   .boxy-input-with-icon:focus-within > .boxy-icon {
@@ -77,27 +95,11 @@
   }
 
   .boxy-input-with-icon > .boxy-input {
-    padding-left: calc(var(--boxy-space-4) + var(--boxy-icon-size) + var(--boxy-space-3));
+    padding-left: calc(var(--boxy-input-inset) + var(--boxy-icon-size) + var(--boxy-space-2));
   }
 
-  /* The icon follows the input's size: its text, and its padding from the left. */
+  /* The icon follows the input's size. */
   .boxy-input-with-icon:has(> :is(.boxy-input-small, .boxy-input-tiny)) {
     font-size: var(--boxy-font-size-small);
-  }
-
-  .boxy-input-with-icon:has(> .boxy-input-small) > .boxy-icon {
-    left: var(--boxy-space-3);
-  }
-
-  .boxy-input-with-icon > .boxy-input-small {
-    padding-left: calc(var(--boxy-space-3) + var(--boxy-icon-size) + var(--boxy-space-2));
-  }
-
-  .boxy-input-with-icon:has(> .boxy-input-tiny) > .boxy-icon {
-    left: var(--boxy-space-2);
-  }
-
-  .boxy-input-with-icon > .boxy-input-tiny {
-    padding-left: calc(var(--boxy-space-2) + var(--boxy-icon-size) + var(--boxy-space-2));
   }
 }

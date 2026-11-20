@@ -6,7 +6,7 @@ export function FieldsStack() {
       <Field label="Name">
         <Input defaultValue="Mia Laine" />
       </Field>
-      <Field label="Email">
+      <Field label="Email" hint="Receipts go here.">
         <Input type="email" defaultValue="mia@example.com" />
       </Field>
     </Fields>

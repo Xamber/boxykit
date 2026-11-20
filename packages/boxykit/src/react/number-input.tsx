@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { ComponentProps, FocusEvent, KeyboardEvent, ReactElement, ReactNode } from "react";
 import { classNames } from "./class-names.js";
+import { useFieldControl } from "./field.js";
 import type { InputSize } from "./input.js";
 
 function decimals(n: number): number {
@@ -37,6 +38,7 @@ export function NumberInput({
   disabled = false,
   onBlur,
   onKeyDown,
+  "aria-describedby": describedBy,
   ...props
 }: {
   className?: string;
@@ -53,6 +55,7 @@ export function NumberInput({
   unit?: ReactNode;
   size?: InputSize;
 } & Omit<ComponentProps<"input">, "type" | "size" | "value" | "defaultValue" | "onChange" | "min" | "max" | "step" | "className">): ReactElement {
+  const fromField = useFieldControl(describedBy, false);
   const whole = classNames("boxy-number-input", size !== "normal" && `boxy-number-input-${size}`, className);
   const start = min ?? from;
   const end = max ?? to;
@@ -118,6 +121,7 @@ export function NumberInput({
       }}
       onBlur={handleBlur}
       onKeyDown={handleKeyDown}
+      {...fromField}
       {...props}
     />
   );

@@ -1,38 +1,44 @@
-/* Textarea: a text field of several lines, the Input's look; it grows taller by hand, not wider. */
+/* Textarea: a text field of several lines on the Input's line; it grows taller by hand, not wider. */
 @layer boxy.components {
   .boxy-textarea {
     display: block;
     width: 100%;
     min-height: calc(var(--boxy-control) * 2);
-    /* Less the border, so the lines of text stay on the spacing grid. */
-    padding: calc(var(--boxy-space-3) - 1px) var(--boxy-space-4);
-    border: var(--boxy-border);
+    /* As far from the top as one line of an Input's text, so a row of fields starts on one line. */
+    padding: var(--boxy-space-2) 0;
     border-radius: var(--boxy-radius-button);
-    background: var(--boxy-bg);
+    background: transparent;
+    box-shadow: var(--boxy-field-line);
     font-size: var(--boxy-font-size);
     line-height: var(--boxy-line-height);
     resize: vertical;
-    transition:
-      border-color var(--boxy-duration),
-      box-shadow var(--boxy-duration);
+    transition: box-shadow var(--boxy-duration);
   }
 
   .boxy-textarea::placeholder {
     color: var(--boxy-muted);
   }
 
+  .boxy-textarea:hover {
+    box-shadow: var(--boxy-field-line-hover);
+  }
+
   .boxy-textarea:focus {
     outline: none;
-    border-color: var(--boxy-accent);
-    box-shadow: var(--boxy-ring);
+    box-shadow: var(--boxy-field-line-focus);
+  }
+
+  .boxy-textarea[aria-invalid="true"] {
+    box-shadow: var(--boxy-field-line-invalid);
+  }
+
+  .boxy-textarea[aria-invalid="true"]:focus {
+    box-shadow: var(--boxy-field-line-invalid-focus);
   }
 
   .boxy-textarea:disabled {
     cursor: default;
     opacity: var(--boxy-opacity-disabled);
-  }
-
-  .boxy-textarea[aria-invalid="true"] {
-    border-color: var(--boxy-danger);
+    box-shadow: var(--boxy-field-line);
   }
 }

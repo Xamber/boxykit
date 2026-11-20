@@ -1,7 +1,6 @@
 import "boxykit/css";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { THEME_SCRIPT } from "@/_pages/showcase";
 
 export const metadata: Metadata = {
   title: { default: "Boxykit", template: "%s · Boxykit" },
@@ -12,9 +11,6 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
-      </head>
       <body>{children}</body>
     </html>
   );

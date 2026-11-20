@@ -496,9 +496,9 @@ export const SECTIONS: SectionDoc[] = [
         title: "Input",
         css: ["input", "field", "icon"],
         examples: [
-          { file: "input/basic.tsx", title: "Basic", about: "Outlined, as wide as its container.", Component: InputBasic },
-          { file: "input/muted.tsx", title: "Muted, with a label and an icon", about: "No line, a light fill: for filters and search in toolbars. Field puts a label over any control; icon goes inside on the left.", Component: InputMuted },
-          { file: "input/invalid.tsx", title: "Invalid", about: "invalid sets aria-invalid, which the CSS marks.", Component: InputInvalid },
+          { file: "input/basic.tsx", title: "Basic", about: "The value on a line, as wide as its container. Focus lays the yellow bar on the line.", Component: InputBasic },
+          { file: "input/muted.tsx", title: "Muted, with a label and an icon", about: "No line, a light fill: for filters and search in toolbars. Field puts a caption over any control; icon goes inside on the left.", Component: InputMuted },
+          { file: "input/invalid.tsx", title: "Invalid, with what to fix", about: "error on a Field writes what to fix under the control and marks it aria-invalid: the line and the message turn red. invalid on the Input marks it alone.", Component: InputInvalid },
           {
             file: "input/sizes.tsx",
             title: "Sizes",
@@ -511,7 +511,7 @@ export const SECTIONS: SectionDoc[] = [
         title: "Fields",
         css: ["field", "input"],
         examples: [
-          { file: "field/stack.tsx", title: "Stacked", about: "A group of Fields, one under another.", Component: FieldsStack },
+          { file: "field/stack.tsx", title: "Stacked, with a hint", about: "A group of Fields, one under another. hint on a Field goes under its control, tied to it with aria-describedby.", Component: FieldsStack },
           {
             file: "field/columns.tsx",
             title: "Columns",
@@ -539,7 +539,7 @@ export const SECTIONS: SectionDoc[] = [
           {
             file: "textarea/basic.tsx",
             title: "Basic",
-            about: "The Input's look over several lines; it grows taller by hand. invalid works as on Input.",
+            about: "On the Input's line, over several lines; it grows taller by hand. invalid works as on Input.",
             Component: TextareaBasic,
           },
         ],
@@ -551,7 +551,7 @@ export const SECTIONS: SectionDoc[] = [
           {
             file: "select/basic.tsx",
             title: "Basic",
-            about: "The native select in the Input's look. Where the browser allows (Chrome), the open list is styled too.",
+            about: "The native select on the Input's line, a triangle at its end. Where the browser allows (Chrome), the open list is styled too.",
             Component: SelectBasic,
           },
           { file: "select/sizes.tsx", title: "Sizes", about: "size=\"small\" and \"tiny\", as on Input.", Component: SelectSizes },
@@ -565,7 +565,7 @@ export const SECTIONS: SectionDoc[] = [
             file: "dropdown/search.tsx",
             title: "Search",
             about:
-              "A field that opens a rounded box: a search on top, the options under it split by lines. Arrows move, Enter picks, Esc closes.",
+              "A field on the Select's line that opens a rounded box: a search on top, the options under it split by lines. Arrows move, Enter picks, Esc closes.",
             Component: DropdownSearch,
           },
           {

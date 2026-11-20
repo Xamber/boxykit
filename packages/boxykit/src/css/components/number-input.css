@@ -1,7 +1,7 @@
 /*
- * NumberInput: a number field in the Input's look. With a range, a slider under it: a thin line, a small accent
- * square to drag along it, and min and max at its ends small, like a NumberedList's numbers.
- * With a unit: a span around the field draws the box, the unit small at its right end.
+ * NumberInput: a number field on the Input's line, its digits as wide as each other. With a range, a slider under
+ * it: a thin line, a small accent square to drag along it, and min and max at its ends small, like a NumberedList's
+ * numbers. With a unit: a span around the field carries the line, the unit small at its right end.
  * Small and tiny: the Input's sizes.
  */
 @layer boxy.components {
@@ -14,36 +14,22 @@
     width: 100%;
   }
 
+  .boxy-number-input-field,
+  .boxy-number-input-with-unit {
+    height: var(--boxy-number-input-height);
+    border-radius: var(--boxy-radius-button);
+    background: transparent;
+    box-shadow: var(--boxy-field-line);
+    transition: box-shadow var(--boxy-duration);
+  }
+
   .boxy-number-input-field {
     width: 100%;
-    height: var(--boxy-number-input-height, var(--boxy-control));
-    padding: 0 var(--boxy-space-4);
-    border: var(--boxy-border);
-    border-radius: var(--boxy-radius-button);
-    background: var(--boxy-bg);
+    padding: 0;
     font-size: var(--boxy-font-size);
     line-height: var(--boxy-line-height);
     font-variant-numeric: tabular-nums;
-    text-align: center;
     appearance: textfield;
-    transition:
-      border-color var(--boxy-duration),
-      box-shadow var(--boxy-duration);
-  }
-
-  .boxy-number-input-field:focus {
-    outline: none;
-    border-color: var(--boxy-accent);
-    box-shadow: var(--boxy-ring);
-  }
-
-  .boxy-number-input-field:disabled {
-    cursor: default;
-    opacity: var(--boxy-opacity-disabled);
-  }
-
-  .boxy-number-input-field[aria-invalid="true"] {
-    border-color: var(--boxy-danger);
   }
 
   .boxy-number-input-field::-webkit-inner-spin-button,
@@ -54,41 +40,52 @@
   .boxy-number-input-with-unit {
     display: flex;
     align-items: center;
-    height: var(--boxy-number-input-height, var(--boxy-control));
-    border: var(--boxy-border);
-    border-radius: var(--boxy-radius-button);
-    background: var(--boxy-bg);
-    transition:
-      border-color var(--boxy-duration),
-      box-shadow var(--boxy-duration);
+    gap: var(--boxy-space-2);
   }
 
-  .boxy-number-input-with-unit:focus-within {
-    border-color: var(--boxy-accent);
-    box-shadow: var(--boxy-ring);
-  }
-
-  .boxy-number-input-with-unit:has([aria-invalid="true"]) {
-    border-color: var(--boxy-danger);
-  }
-
-  .boxy-number-input-with-unit:has(:disabled) {
-    opacity: var(--boxy-opacity-disabled);
-  }
-
-  /* The span is the box now: the field inside it is bare. */
+  /* The span carries the line now: the field inside it is bare. */
   .boxy-number-input-with-unit > .boxy-number-input-field {
     flex: 1;
     min-width: 0;
     height: 100%;
-    border: 0;
-    background: transparent;
+    box-shadow: none;
+  }
+
+  .boxy-number-input-field:hover,
+  .boxy-number-input-with-unit:hover {
+    box-shadow: var(--boxy-field-line-hover);
+  }
+
+  .boxy-number-input-field:focus,
+  .boxy-number-input-with-unit:focus-within {
+    outline: none;
+    box-shadow: var(--boxy-field-line-focus);
+  }
+
+  .boxy-number-input-field[aria-invalid="true"],
+  .boxy-number-input-with-unit:has([aria-invalid="true"]) {
+    box-shadow: var(--boxy-field-line-invalid);
+  }
+
+  .boxy-number-input-field[aria-invalid="true"]:focus,
+  .boxy-number-input-with-unit:has([aria-invalid="true"]:focus) {
+    box-shadow: var(--boxy-field-line-invalid-focus);
+  }
+
+  .boxy-number-input-field:disabled,
+  .boxy-number-input-with-unit:has(:disabled) {
+    cursor: default;
+    opacity: var(--boxy-opacity-disabled);
+    box-shadow: var(--boxy-field-line);
+  }
+
+  /* Inside the span the field keeps none of it: the span has the line and the fading. */
+  .boxy-number-input-with-unit > .boxy-number-input-field:is(:hover, :focus, [aria-invalid="true"], :disabled) {
     box-shadow: none;
     opacity: 1;
   }
 
   .boxy-number-input-unit {
-    padding-right: var(--boxy-space-4);
     color: var(--boxy-muted);
     font-size: var(--boxy-font-size-small);
     line-height: var(--boxy-line-height-small);
@@ -99,30 +96,16 @@
     --boxy-number-input-height: var(--boxy-control-small);
   }
 
-  .boxy-number-input-small .boxy-number-input-field {
-    padding: 0 var(--boxy-space-3);
-    font-size: var(--boxy-font-size-small);
-    line-height: var(--boxy-line-height-small);
-  }
-
-  .boxy-number-input-small .boxy-number-input-unit {
-    padding-right: var(--boxy-space-3);
-    font-size: var(--boxy-font-size-tiny);
-    line-height: var(--boxy-line-height-tiny);
-  }
-
   .boxy-number-input-tiny {
     --boxy-number-input-height: var(--boxy-control-tiny);
   }
 
-  .boxy-number-input-tiny .boxy-number-input-field {
-    padding: 0 var(--boxy-space-2);
+  .boxy-number-input:is(.boxy-number-input-small, .boxy-number-input-tiny) .boxy-number-input-field {
     font-size: var(--boxy-font-size-small);
     line-height: var(--boxy-line-height-small);
   }
 
-  .boxy-number-input-tiny .boxy-number-input-unit {
-    padding-right: var(--boxy-space-2);
+  .boxy-number-input:is(.boxy-number-input-small, .boxy-number-input-tiny) .boxy-number-input-unit {
     font-size: var(--boxy-font-size-tiny);
     line-height: var(--boxy-line-height-tiny);
   }

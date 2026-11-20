@@ -1,7 +1,10 @@
 # boxykit
 
-## 0.4.1
+## 0.5.0
 
+- Fields on a line. Input, Textarea, Select, NumberInput and the Dropdown's field lose their box: the value sits on a 1px line, flush with the caption over it, like a LabelRow. Hover turns the line yellow (2px); focus makes it a thicker yellow bar; invalid turns it red (and stays red under the yellow bar while focused). The muted Input keeps its fill and gets the line only with focus or a mistake. NumberInput's value is on the left now, in tabular digits. Tokens: `--boxy-field-line`, `-hover`, `-focus`, `-invalid` and `-invalid-focus`.
+- Field: the caption is small grey capitals, like a ChoiceList's legend, and darkens while its control has focus. `hint` and `error` write a message under the control (`boxy-field-message`), which turns red while the control is `aria-invalid`. In React, `error` marks the control invalid, and Input, Select, Textarea and NumberInput tie the message to themselves with `aria-describedby`.
+- Breaking: Field is a `<div class="boxy-field">` holding a `<label class="boxy-field-main">` (caption and control) and the message, not a `<label>` itself; it takes a div's props. Input, Select and Textarea are client components now (they read the Field around them). Fields stack with `--boxy-space-6` between them (was `-4`); columns and aside have `--boxy-space-8` between their columns.
 - Select: the focus ring shows in Safari again (`:open` sat in the same rule as `:focus-visible`, and a browser without `:open` dropped both).
 - Focus rings on the Modal's ✕ and on the NumberInput slider's square.
 - Reduced motion: with `prefers-reduced-motion: reduce`, `--boxy-duration-fast`, `--boxy-duration` and `--boxy-duration-slow` are `0s`, so transitions and the Modal, Toast and Table detail entrances are instant.

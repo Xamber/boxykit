@@ -1,27 +1,51 @@
 /*
- * Field: a label over a form control (Input, Select, Textarea…), the whole of it a <label>.
- * Fields: a group of them, one under another. Columns: two across from sm, a full field across both.
- * Row: side by side on one line, the controls on one bottom line. Aside: from sm the labels in a column
- * of their own, as wide as the longest, the controls in a second one.
+ * Field: a caption over a form control (Input, Select, Textarea, NumberInput, Dropdown) and a message under it:
+ * a hint, or what to fix. The caption darkens while the control has focus; the message turns red while the control
+ * is aria-invalid. Fields: a group of them, one under another. Columns: two across from sm, a full field across
+ * both. Row: side by side on one line, the controls on one bottom line. Aside: from sm the captions in a column
+ * of their own, as wide as the longest, the controls and messages in a second one.
  */
 @layer boxy.components {
   .boxy-field {
     display: flex;
     flex-direction: column;
-    gap: var(--boxy-space-2);
+    gap: var(--boxy-space);
     min-width: 0;
   }
 
+  /* The <label> around the caption and the control names it with no id; it lays nothing out itself. */
+  .boxy-field-main {
+    display: contents;
+  }
+
+  /* The ChoiceList's legend and the board's captions: small grey capitals, spaced wide. */
   .boxy-field-label {
+    color: var(--boxy-muted);
     font-size: var(--boxy-font-size-small);
-    font-weight: var(--boxy-font-weight-medium);
     line-height: var(--boxy-line-height-small-tight);
+    letter-spacing: var(--boxy-letter-spacing-wider);
+    text-transform: uppercase;
+    transition: color var(--boxy-duration);
+  }
+
+  .boxy-field:focus-within .boxy-field-label {
+    color: var(--boxy-fg);
+  }
+
+  .boxy-field-message {
+    color: var(--boxy-muted);
+    font-size: var(--boxy-font-size-small);
+    line-height: var(--boxy-line-height-small-tight);
+  }
+
+  .boxy-field:has([aria-invalid="true"]) .boxy-field-message {
+    color: var(--boxy-danger);
   }
 
   .boxy-fields {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--boxy-space-4);
+    gap: var(--boxy-space-6);
   }
 
   .boxy-field-full {
@@ -42,19 +66,25 @@
   @media (width >= 40rem) {
     .boxy-fields-columns {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--boxy-space-8);
     }
 
     .boxy-fields-aside {
       grid-template-columns: max-content minmax(0, 1fr);
+      column-gap: var(--boxy-space-8);
     }
 
-    /* Each field takes the group's two columns, so every label and control lines up with the others. */
+    /* Each field takes the group's two columns, so every caption and control lines up with the others. */
     .boxy-fields-aside > .boxy-field {
       display: grid;
       grid-template-columns: subgrid;
       grid-column: 1 / -1;
       align-items: center;
-      gap: var(--boxy-space-4);
+      row-gap: var(--boxy-space);
+    }
+
+    .boxy-fields-aside .boxy-field-message {
+      grid-column: 2;
     }
   }
 }

@@ -1,10 +1,10 @@
 // Light or dark: the system's until one is picked; a pick is kept for the next visit.
-import { useSyncExternalStore } from "react";
-import { THEME_KEY } from "./theme-script";
+import { useEffect, useSyncExternalStore } from "react";
 
 export type Theme = "light" | "dark";
 
 const DARK_QUERY = "(prefers-color-scheme: dark)";
+const THEME_KEY = "boxykit-theme";
 
 // Told of a pick in this page; the pick is kept here too, for when storage is blocked.
 const listeners = new Set<() => void>();
@@ -50,6 +50,14 @@ function serverTheme(): Theme {
 
 export function useTheme(): { theme: Theme; pickTheme: (theme: Theme) => void } {
   const theme = useSyncExternalStore(subscribe, currentTheme, serverTheme);
+
+  // A pick kept from the last visit goes on the page once it runs. A script in the head would beat the first
+  // paint, but React warns on every <script> a component renders.
+  useEffect(() => {
+    const stored = storedTheme();
+
+    if (stored) document.documentElement.setAttribute("data-boxy-theme", stored);
+  }, []);
 
   function pickTheme(next: Theme) {
     picked = next;

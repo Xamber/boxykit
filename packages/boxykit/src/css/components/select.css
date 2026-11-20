@@ -1,73 +1,70 @@
 /*
- * Select: the native select in the Input's look, a solid triangle on the right.
- * Where the browser lets the list be styled (appearance: base-select), the list is a flat box too.
+ * Select: the native select on the Input's line, a solid triangle at its right end.
+ * Where the browser lets the list be styled (appearance: base-select), the list is a flat box.
  * Small and tiny: the Input's sizes.
  */
 @layer boxy.components {
   .boxy-select {
     width: 100%;
     height: var(--boxy-control);
-    padding: 0 var(--boxy-space-12) 0 var(--boxy-space-4);
-    border: var(--boxy-border);
+    padding: 0 var(--boxy-space-6) 0 0;
     border-radius: var(--boxy-radius-button);
     /* The triangle: two halves of a square, in the text color. */
-    background-color: var(--boxy-bg);
+    background-color: transparent;
     background-image:
       linear-gradient(45deg, transparent 50%, currentcolor 50%),
       linear-gradient(-45deg, transparent 50%, currentcolor 50%);
     background-position:
-      right calc(var(--boxy-space-4) + var(--boxy-space)) top 50%,
-      right var(--boxy-space-4) top 50%;
+      right var(--boxy-space) top 50%,
+      right 0 top 50%;
     background-size: var(--boxy-space) var(--boxy-space);
     background-repeat: no-repeat;
+    box-shadow: var(--boxy-field-line);
     font-size: var(--boxy-font-size);
     line-height: var(--boxy-line-height);
     cursor: pointer;
     appearance: none;
-    transition:
-      border-color var(--boxy-duration),
-      box-shadow var(--boxy-duration);
+    transition: box-shadow var(--boxy-duration);
   }
 
   .boxy-select-small {
     height: var(--boxy-control-small);
-    padding: 0 var(--boxy-space-8) 0 var(--boxy-space-3);
-    background-position:
-      right calc(var(--boxy-space-3) + var(--boxy-space)) top 50%,
-      right var(--boxy-space-3) top 50%;
     font-size: var(--boxy-font-size-small);
     line-height: var(--boxy-line-height-small);
   }
 
   .boxy-select-tiny {
     height: var(--boxy-control-tiny);
-    padding: 0 var(--boxy-space-6) 0 var(--boxy-space-2);
-    background-position:
-      right calc(var(--boxy-space-2) + var(--boxy-space)) top 50%,
-      right var(--boxy-space-2) top 50%;
     font-size: var(--boxy-font-size-small);
     line-height: var(--boxy-line-height-small);
   }
 
+  .boxy-select:hover {
+    box-shadow: var(--boxy-field-line-hover);
+  }
+
   .boxy-select:focus-visible {
     outline: none;
-    border-color: var(--boxy-accent);
-    box-shadow: var(--boxy-ring);
+    box-shadow: var(--boxy-field-line-focus);
   }
 
   /* Apart from :focus-visible: a browser without :open drops the whole rule it is in. */
   .boxy-select:open {
-    border-color: var(--boxy-accent);
-    box-shadow: var(--boxy-ring);
+    box-shadow: var(--boxy-field-line-focus);
+  }
+
+  .boxy-select[aria-invalid="true"] {
+    box-shadow: var(--boxy-field-line-invalid);
+  }
+
+  .boxy-select[aria-invalid="true"]:focus-visible {
+    box-shadow: var(--boxy-field-line-invalid-focus);
   }
 
   .boxy-select:disabled {
     cursor: default;
     opacity: var(--boxy-opacity-disabled);
-  }
-
-  .boxy-select[aria-invalid="true"] {
-    border-color: var(--boxy-danger);
+    box-shadow: var(--boxy-field-line);
   }
 
   @supports (appearance: base-select) {

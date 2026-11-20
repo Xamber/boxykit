@@ -89,6 +89,15 @@
     --boxy-outline: inset 0 0 0 1px var(--boxy-line);
     --boxy-outline-strong: inset 0 0 0 1px var(--boxy-fg);
     --boxy-ring: 0 0 0 3px var(--boxy-accent);
+    /*
+     * ---- A field's line: the value sits on it, like a LabelRow's. Focus turns it into a yellow bar (the caption
+     * darkening too, since yellow alone is faint on white); while invalid, the red line stays under the bar. ----
+     */
+    --boxy-field-line: inset 0 -1px 0 var(--boxy-line);
+    --boxy-field-line-hover: inset 0 -2px 0 var(--boxy-accent);
+    --boxy-field-line-focus: inset 0 calc(var(--boxy-space) * -1) 0 var(--boxy-accent);
+    --boxy-field-line-invalid: inset 0 -2px 0 var(--boxy-danger);
+    --boxy-field-line-invalid-focus: inset 0 -2px 0 var(--boxy-danger), inset 0 calc(var(--boxy-space) * -1) 0 var(--boxy-accent);
   }
 
   :root {
