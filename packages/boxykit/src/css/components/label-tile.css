@@ -50,7 +50,7 @@
   }
 
   .boxy-label-tile-missing .boxy-label-tile-value {
-    color: var(--boxy-ghost);
+    color: var(--boxy-muted);
     font-weight: var(--boxy-font-weight);
   }
 }

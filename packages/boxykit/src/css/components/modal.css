@@ -60,6 +60,12 @@
     color: var(--boxy-fg);
   }
 
+  .boxy-modal-close:focus-visible {
+    outline: none;
+    color: var(--boxy-fg);
+    box-shadow: var(--boxy-ring);
+  }
+
   .boxy-modal-body {
     flex: 1;
   }

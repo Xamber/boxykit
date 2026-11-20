@@ -4,6 +4,7 @@ import { Button } from "boxykit/react";
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { useMode } from "../model/mode";
+import { CopyButton } from "./copy-button";
 
 /**
  * An example's code, once asked for: its React source, or the CSS imports and the HTML it renders.
@@ -30,17 +31,17 @@ export function CodePanel({
   return (
     <>
       <div className="docs-actions">
-        {!shown && (
-          <Button
-            look="outline"
-            size="tiny"
-            onClick={() => {
-              setShown(true);
-            }}
-          >
-            Show code
-          </Button>
-        )}
+        <Button
+          look="outline"
+          size="tiny"
+          aria-expanded={shown}
+          onClick={() => {
+            setShown(!shown);
+          }}
+        >
+          {shown ? "Hide code" : "Show code"}
+        </Button>
+        {shown && <CopyButton label="Copy" text={() => code} />}
         {extra}
       </div>
       {shown && <pre className="docs-code">{code}</pre>}

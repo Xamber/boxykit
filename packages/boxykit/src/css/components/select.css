@@ -49,9 +49,14 @@
     line-height: var(--boxy-line-height-small);
   }
 
-  .boxy-select:focus-visible,
-  .boxy-select:open {
+  .boxy-select:focus-visible {
     outline: none;
+    border-color: var(--boxy-accent);
+    box-shadow: var(--boxy-ring);
+  }
+
+  /* Apart from :focus-visible: a browser without :open drops the whole rule it is in. */
+  .boxy-select:open {
     border-color: var(--boxy-accent);
     box-shadow: var(--boxy-ring);
   }

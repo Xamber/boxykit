@@ -154,6 +154,19 @@
     appearance: none;
   }
 
+  /* The square takes the ring; the line is too thin to carry one. */
+  .boxy-number-input-slider:focus-visible {
+    outline: none;
+  }
+
+  .boxy-number-input-slider:focus-visible::-webkit-slider-thumb {
+    box-shadow: var(--boxy-outline-strong), var(--boxy-ring);
+  }
+
+  .boxy-number-input-slider:focus-visible::-moz-range-thumb {
+    box-shadow: var(--boxy-outline-strong), var(--boxy-ring);
+  }
+
   .boxy-number-input-slider:disabled {
     cursor: default;
     opacity: var(--boxy-opacity-disabled);

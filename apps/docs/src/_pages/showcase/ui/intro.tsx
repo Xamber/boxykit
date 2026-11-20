@@ -28,7 +28,7 @@ import { Button } from "boxykit/react";
 <button class="boxy-button
   boxy-button-accent">Save</button>`}</pre>
         </ModeOnly>
-        <p className="docs-about">No React? Pick CSS at the side.</p>
+        <p className="docs-about">No React? Switch the code to CSS.</p>
         <p className="docs-about">No npm either? Download the whole kit as one file and link it, or copy it into your own:</p>
         <div className="docs-actions">
           <a className={buttonClass({ look: "outline", size: "tiny" })} href={CSS_FILE_URL} download={CSS_FILE_NAME}>

@@ -82,6 +82,8 @@
     --boxy-success-soft: color-mix(in srgb, var(--boxy-success) 12%, var(--boxy-bg));
     --boxy-warning-soft: color-mix(in srgb, var(--boxy-warning) 12%, var(--boxy-bg));
     --boxy-danger-soft: color-mix(in srgb, var(--boxy-danger) 12%, var(--boxy-bg));
+    /* A light fill a step off the page: muted fields, code. */
+    --boxy-fill: color-mix(in srgb, var(--boxy-fg) 5%, var(--boxy-bg));
     --boxy-backdrop: color-mix(in srgb, #000 40%, transparent);
     --boxy-border: 1px solid var(--boxy-line);
     --boxy-outline: inset 0 0 0 1px var(--boxy-line);
@@ -180,5 +182,14 @@
     --boxy-safe-right: env(safe-area-inset-right);
     --boxy-safe-bottom: env(safe-area-inset-bottom);
     --boxy-safe-left: env(safe-area-inset-left);
+  }
+
+  /* Less motion asked for: every transition and entrance the kit times with these is instant. */
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --boxy-duration-fast: 0s;
+      --boxy-duration: 0s;
+      --boxy-duration-slow: 0s;
+    }
   }
 }

@@ -18,7 +18,7 @@
     flex: 1 1 0;
     align-content: center;
     min-width: 0;
-    padding: var(--boxy-space-2) var(--boxy-space-4);
+    padding: var(--boxy-space-2) var(--boxy-space-3);
     overflow: hidden;
     font-size: var(--boxy-font-size-small);
     font-weight: var(--boxy-font-weight-medium);
@@ -81,7 +81,7 @@
     flex: none;
     align-items: center;
     gap: var(--boxy-space-3);
-    padding: var(--boxy-space-2) var(--boxy-space-4);
+    padding: var(--boxy-space-2) var(--boxy-space-3);
     font-size: var(--boxy-font-size-small);
     line-height: var(--boxy-line-height-small);
   }

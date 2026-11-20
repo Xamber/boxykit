@@ -1,5 +1,14 @@
 # boxykit
 
+## 0.4.1
+
+- Select: the focus ring shows in Safari again (`:open` sat in the same rule as `:focus-visible`, and a browser without `:open` dropped both).
+- Focus rings on the Modal's ✕ and on the NumberInput slider's square.
+- Reduced motion: with `prefers-reduced-motion: reduce`, `--boxy-duration-fast`, `--boxy-duration` and `--boxy-duration-slow` are `0s`, so transitions and the Modal, Toast and Table detail entrances are instant.
+- `--boxy-fill`: the light fill a step off the page (the muted Input's background).
+- LabelTile: a missing value is in `--boxy-muted`, not `--boxy-ghost`, so it reads (it was under 2:1).
+- Nav: narrower padding below md, so three links and an end fit a phone.
+
 ## 0.4.0
 
 - Control heights: `--boxy-control` (the touch target, 44px), `--boxy-control-small` (36px) and `--boxy-control-tiny` (28px), `--boxy-space-2` apart. Everything to click or type in takes one of them, so a row of them lines up and no height ends in a fraction: normal fields, Dropdown, ToggleGroup and table rows are 44px (fields were 53px); Button, small fields, Dropdown options and a table's head 36px; tiny fields, tiny Buttons, Tag, Choice and list links 28px. Override `--boxy-control` to rescale them all.

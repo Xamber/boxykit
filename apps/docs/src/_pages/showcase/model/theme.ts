@@ -1,21 +1,43 @@
-// Light or dark: the system's until one is picked.
-import { useState, useSyncExternalStore } from "react";
+// Light or dark: the system's until one is picked; a pick is kept for the next visit.
+import { useSyncExternalStore } from "react";
+import { THEME_KEY } from "./theme-script";
 
 export type Theme = "light" | "dark";
 
 const DARK_QUERY = "(prefers-color-scheme: dark)";
 
-function subscribeToSystem(onChange: () => void): () => void {
+// Told of a pick in this page; the pick is kept here too, for when storage is blocked.
+const listeners = new Set<() => void>();
+let picked: Theme | null = null;
+
+function subscribe(onChange: () => void): () => void {
   const query = window.matchMedia(DARK_QUERY);
 
+  listeners.add(onChange);
   query.addEventListener("change", onChange);
 
   return () => {
+    listeners.delete(onChange);
     query.removeEventListener("change", onChange);
   };
 }
 
-function systemTheme(): Theme {
+function storedTheme(): Theme | null {
+  try {
+    const stored = localStorage.getItem(THEME_KEY);
+
+    if (stored === "light" || stored === "dark") return stored;
+  } catch {
+    // Storage blocked: no pick is kept.
+  }
+
+  return null;
+}
+
+function currentTheme(): Theme {
+  const stored = picked ?? storedTheme();
+
+  if (stored) return stored;
   if (window.matchMedia(DARK_QUERY).matches) return "dark";
 
   return "light";
@@ -27,13 +49,20 @@ function serverTheme(): Theme {
 }
 
 export function useTheme(): { theme: Theme; pickTheme: (theme: Theme) => void } {
-  const system = useSyncExternalStore(subscribeToSystem, systemTheme, serverTheme);
-  const [picked, setPicked] = useState<Theme | null>(null);
+  const theme = useSyncExternalStore(subscribe, currentTheme, serverTheme);
 
-  function pickTheme(theme: Theme) {
-    setPicked(theme);
-    document.documentElement.setAttribute("data-boxy-theme", theme);
+  function pickTheme(next: Theme) {
+    picked = next;
+    document.documentElement.setAttribute("data-boxy-theme", next);
+
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch {
+      // Storage blocked: the pick lasts until the page is left.
+    }
+
+    for (const listener of listeners) listener();
   }
 
-  return { theme: picked ?? system, pickTheme };
+  return { theme, pickTheme };
 }

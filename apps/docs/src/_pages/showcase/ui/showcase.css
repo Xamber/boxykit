@@ -108,7 +108,12 @@
 
 .docs-intro .docs-preview {
   gap: var(--boxy-space-6);
-  padding-block: var(--boxy-space-24);
+  padding-block: var(--boxy-space-12) 0;
+}
+
+/* Narrow: the name leads, install follows; the other rows keep their panel on top. */
+.docs-intro .docs-example-head {
+  order: 1;
 }
 
 .docs-lead {
@@ -192,9 +197,9 @@
   justify-self: stretch;
 }
 
-/* The small controls: wide enough to use, not the whole row. */
+/* Narrow, the small controls fill the row; wide, see below. */
 .docs-preview > :is(.boxy-input, .boxy-field, .boxy-number-input, .boxy-dropdown, .boxy-toggle-group, .boxy-label-rows) {
-  width: 40%;
+  justify-self: stretch;
 }
 
 .docs-preview > :is(.boxy-headline, .boxy-hero, .boxy-section) {
@@ -209,19 +214,16 @@
 
 /* An InteractiveList as wide as the side column's, so the arrow has room. */
 .docs-preview > nav:has(.boxy-list-interactive) {
-  width: 13rem;
+  width: min(13rem, 100%);
 }
 
 .docs-preview .docs-stack {
   align-items: flex-end;
 }
 
-/* Tiles of a fixed size in one row, so they can sit at the right end. */
-.docs-preview > .boxy-tiles,
-.docs-preview > [role="group"] .boxy-tiles {
-  grid-template-columns: none;
-  grid-auto-columns: 9rem;
-  grid-auto-flow: column;
+/* Narrow, tiles keep the kit's own grid and fill the row. */
+.docs-preview > :is(.boxy-tiles, [role="group"]) {
+  justify-self: stretch;
 }
 
 .docs-preview .docs-type-scale,
@@ -248,6 +250,28 @@
     grid-row: 1;
     padding: var(--boxy-space-12);
   }
+
+  .docs-intro .docs-preview {
+    padding-block: var(--boxy-space-24);
+  }
+
+  /* The small controls: wide enough to use, not the whole row. */
+  .docs-preview > :is(.boxy-input, .boxy-field, .boxy-number-input, .boxy-dropdown, .boxy-toggle-group, .boxy-label-rows) {
+    justify-self: end;
+    width: 40%;
+  }
+
+  /* Tiles of a fixed size in one row, so they can sit at the right end. */
+  .docs-preview > :is(.boxy-tiles, [role="group"]) {
+    justify-self: end;
+  }
+
+  .docs-preview > .boxy-tiles,
+  .docs-preview > [role="group"] .boxy-tiles {
+    grid-template-columns: none;
+    grid-auto-columns: 9rem;
+    grid-auto-flow: column;
+  }
 }
 
 .docs-example-title {
@@ -267,7 +291,7 @@
 .docs-code {
   max-height: 32rem;
   padding: var(--boxy-space-4);
-  background: color-mix(in srgb, var(--boxy-fg) 5%, var(--boxy-bg));
+  background: var(--boxy-fill);
   font-size: var(--boxy-font-size-small);
   line-height: var(--boxy-line-height-small-tight);
   overflow: auto;
