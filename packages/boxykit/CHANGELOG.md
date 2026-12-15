@@ -1,6 +1,6 @@
 # boxykit
 
-## Next
+## 0.6.0
 
 - Alert and Toast: the page's colors with a 1px outline (`--boxy-outline`), no longer the inverted band; an Alert's title is in the tone, set like a Tile's label (was small mono capitals), and its dot is a square. Breaking: Alert's `look` prop, the `AlertLook` type and `boxy-alert-light` are gone (every Alert is what `look="light"` was).
 - Checkbox, Radio: filled with the accent when on (was the text color), as is a Checkbox's indeterminate half. Radio is a square like the Checkbox.
