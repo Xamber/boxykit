@@ -3,23 +3,18 @@ import { classNames } from "./class-names.js";
 
 export type AlertTone = "info" | "success" | "warning" | "danger";
 
-/** Dark like a Toast (inverted: white on a dark page), or light: the page's own colors, outlined. */
-export type AlertLook = "dark" | "light";
-
 /**
- * A message in a Toast's rectangle: a dot in its tone top right, an optional title in the tone on top.
+ * A message in a Toast's outlined rectangle, in the page's colors: a square in its tone top right, an optional title in the tone on top.
  * Danger and warning are announced right away (role="alert"), the others politely. Other props go to the <div>.
  */
 export function Alert({
   className,
   tone = "info",
-  look = "dark",
   title,
   children,
   ...props
 }: Omit<ComponentProps<"div">, "title"> & {
   tone?: AlertTone;
-  look?: AlertLook;
   title?: ReactNode;
   children: ReactNode;
 }): ReactElement {
@@ -29,7 +24,7 @@ export function Alert({
 
   return (
     <div
-      className={classNames("boxy-alert", `boxy-alert-${tone}`, look === "light" && "boxy-alert-light", className)}
+      className={classNames("boxy-alert", `boxy-alert-${tone}`, className)}
       role={role}
       {...props}
     >

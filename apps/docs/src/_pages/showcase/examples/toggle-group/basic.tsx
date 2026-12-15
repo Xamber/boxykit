@@ -12,5 +12,10 @@ const OPTIONS = [
 export function ToggleGroupBasic() {
   const [value, setValue] = useState("week");
 
-  return <ToggleGroup label="Period" options={OPTIONS} value={value} onChange={setValue} />;
+  return (
+    <>
+      <ToggleGroup label="Period" options={OPTIONS} value={value} onChange={setValue} />
+      <ToggleGroup size="small" label="Period, small" options={OPTIONS} value={value} onChange={setValue} />
+    </>
+  );
 }

@@ -21,7 +21,7 @@
     --boxy-success: #15803d;
     --boxy-warning: #b45309;
     --boxy-danger: #d4333f;
-    /* The inverted bands: dark buttons, toasts. */
+    /* The inverted bands: the nav, dark buttons, dark tiles and tags. */
     --boxy-band-bg: #000;
     --boxy-band-fg: #fff;
     --boxy-band-muted: #8c8c8c;

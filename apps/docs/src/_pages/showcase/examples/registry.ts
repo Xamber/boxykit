@@ -1,6 +1,5 @@
 import type { ComponentType } from "react";
 import { AlertEmpty } from "./alert/empty";
-import { AlertLight } from "./alert/light";
 import { AlertTones } from "./alert/tones";
 import { BoardHalves } from "./board/halves";
 import { BoardMainSide } from "./board/main-side";
@@ -50,6 +49,7 @@ import { NumberInputFromTo } from "./number-input/from-to";
 import { NumberInputPlain } from "./number-input/plain";
 import { NumberInputSizes } from "./number-input/sizes";
 import { NumberInputUnit } from "./number-input/unit";
+import { ProgressTileExample } from "./progress/tile";
 import { ProgressRingLarge } from "./progress/large";
 import { ProgressRingExample } from "./progress/ring";
 import { ProgressSpinner } from "./progress/spinner";
@@ -89,6 +89,8 @@ export type Example = {
   Component: ComponentType;
   /** A toast: Show toast pops the example in the corner; "wait" stays until one of its buttons is pressed. */
   toast?: "notice" | "wait";
+  /** Animate from 0 to 55 next to Show code: for the ProgressTile, which takes the value and unfinished. */
+  animate?: true;
 };
 
 export type ComponentDoc = {
@@ -650,7 +652,7 @@ export const SECTIONS: SectionDoc[] = [
           {
             file: "toggle-group/basic.tsx",
             title: "One of a few",
-            about: "The chosen cell is the accent.",
+            about: "The chosen cell is the accent. As tall as a normal field; size=\"small\" as tall as a small one.",
             Component: ToggleGroupBasic,
           },
         ],
@@ -685,6 +687,19 @@ export const SECTIONS: SectionDoc[] = [
           },
         ],
       },
+      {
+        title: "ProgressTile",
+        css: ["progress"],
+        examples: [
+          {
+            file: "progress/tile.tsx",
+            title: "Tile",
+            about: "100 squares in a Tile's size, one a percent, filled in the accent row by row from the top left to a 0–1 value. wide: 200, as wide as a wide Tile. unfinished: the last twentieth filled are the soft accent, beaming.",
+            Component: ProgressTileExample,
+            animate: true,
+          },
+        ],
+      },
     ],
   },
   {
@@ -698,14 +713,8 @@ export const SECTIONS: SectionDoc[] = [
           {
             file: "alert/tones.tsx",
             title: "Tones",
-            about: "Dark like a Toast: a dot in the tone top right, an optional title in the tone on top. Danger and warning are announced right away (role=\"alert\"), the others politely.",
+            about: "Outlined like a Toast: a square in the tone top right, an optional title in the tone on top. Danger and warning are announced right away (role=\"alert\"), the others politely.",
             Component: AlertTones,
-          },
-          {
-            file: "alert/light.tsx",
-            title: "Light",
-            about: "look=\"light\": the page's colors, outlined.",
-            Component: AlertLight,
           },
           { file: "alert/empty.tsx", title: "Empty", about: "A dashed box, grey and centered, instead of an empty list or table.", Component: AlertEmpty },
         ],

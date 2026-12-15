@@ -11,7 +11,7 @@ type Option<T> = { value: T; label: string };
 
 const THEMES: Option<Theme>[] = [
   { value: "light", label: "Light" },
-  { value: "dark", label: "Dark" },
+  { value: "dark", label: "Dark (Beta)" },
 ];
 
 const MODES: Option<Mode>[] = [

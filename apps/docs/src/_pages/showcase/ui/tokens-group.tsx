@@ -38,7 +38,7 @@ color: var(--boxy-band-fg);`,
     tokens: [
       { name: "band-bg", about: "The band" },
       { name: "band-fg", about: "Text on it" },
-      { name: "band-muted", about: "The nav numbers, toast titles" },
+      { name: "band-muted", about: "The nav numbers" },
       { name: "band-line", about: "Lines on the band" },
       { name: "band-hover", about: "A band link under the pointer" },
     ],

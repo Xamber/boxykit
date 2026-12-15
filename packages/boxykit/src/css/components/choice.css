@@ -32,7 +32,7 @@
     opacity: var(--boxy-opacity-disabled);
   }
 
-  /* ---- The markers: an outline in the text color, filled with it when on ---- */
+  /* ---- The markers: a square outlined in the text color, filled with the accent when on ---- */
   .boxy-checkbox,
   .boxy-radio {
     flex-shrink: 0;
@@ -45,10 +45,6 @@
     appearance: none;
   }
 
-  .boxy-radio {
-    border-radius: var(--boxy-radius-full);
-  }
-
   .boxy-checkbox:focus-visible,
   .boxy-radio:focus-visible,
   .boxy-switch:focus-visible {
@@ -57,12 +53,12 @@
 
   .boxy-checkbox:checked,
   .boxy-radio:checked {
-    background: currentcolor;
+    background: var(--boxy-accent);
   }
 
   /* Some but not all: half full. */
   .boxy-checkbox:indeterminate {
-    background: linear-gradient(transparent 50%, currentcolor 50%);
+    background: linear-gradient(transparent 50%, var(--boxy-accent) 50%);
   }
 
   .boxy-checkbox[aria-invalid="true"] {

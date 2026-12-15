@@ -23,7 +23,7 @@ function indeterminateRef(indeterminate: boolean, ref: Ref<HTMLInputElement> | u
 }
 
 /**
- * A checkbox row: a small square that fills when on, then the text. Native input props (`checked`, `name`,
+ * A checkbox row: a small square that fills with the accent when on, then the text. Native input props (`checked`, `name`,
  * `ref`…) reach the input; `className` the row. `indeterminate` half-fills it: "some of them", on a select-all.
  */
 export function Checkbox({
@@ -49,7 +49,7 @@ export function Checkbox({
 }
 
 /**
- * A radio row: a small circle that fills when on. Give the radios of one question one `name`, in a ChoiceList.
+ * A radio row: a small square like a Checkbox's, filled with the accent when on. Give the radios of one question one `name`, in a ChoiceList.
  * No `invalid`: ARIA has none for a single radio; say what is wrong next to the list.
  */
 export function Radio({ label, className, ...props }: Omit<ChoiceProps, "invalid">): ReactElement {

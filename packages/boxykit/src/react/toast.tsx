@@ -7,7 +7,7 @@ export function Toasts({ className, ...props }: ComponentProps<"section">): Reac
 }
 
 /**
- * An inverted rectangle: its title small at the top with an optional count, then the content.
+ * An outlined rectangle in the page's colors: its title small at the top with an optional count, then the content.
  * With `actions` it waits for an answer (role="alertdialog"); the caller shows and hides it.
  */
 export function Toast({

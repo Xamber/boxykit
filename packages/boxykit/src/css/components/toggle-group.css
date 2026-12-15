@@ -1,4 +1,4 @@
-/* ToggleGroup: one outlined strip of equal cells, exactly one on (accent). */
+/* ToggleGroup: one outlined strip of equal cells, exactly one on (accent). As tall as a normal field; small: a small one. */
 @layer boxy.components {
   .boxy-toggle-group {
     display: grid;
@@ -36,6 +36,16 @@
     left: 0;
     width: 1px;
     background: var(--boxy-line);
+  }
+
+  .boxy-toggle-group-small .boxy-toggle-group-option {
+    min-height: var(--boxy-control-small);
+    padding-block: var(--boxy-space);
+  }
+
+  .boxy-toggle-group-small .boxy-toggle-group-option + .boxy-toggle-group-option::before {
+    top: var(--boxy-space-2);
+    bottom: var(--boxy-space-2);
   }
 
   .boxy-toggle-group-option:hover {

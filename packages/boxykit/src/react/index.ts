@@ -1,5 +1,5 @@
 export { Alert, Empty } from "./alert.js";
-export type { AlertLook, AlertTone } from "./alert.js";
+export type { AlertTone } from "./alert.js";
 export { Board, BoardCell } from "./board.js";
 export { Box } from "./box.js";
 export { Button, SubmitButton, buttonClass } from "./button.js";
@@ -20,7 +20,7 @@ export type { ListLink } from "./list.js";
 export { Modal } from "./modal.js";
 export { Nav, NavEnd, NavLink } from "./nav.js";
 export { NumberInput } from "./number-input.js";
-export { ProgressRing, Spinner } from "./progress.js";
+export { ProgressTile, ProgressRing, Spinner } from "./progress.js";
 export type { RingSize } from "./progress.js";
 export { Section, SectionHeading } from "./section.js";
 export { Select } from "./select.js";

@@ -6,6 +6,7 @@ import { SECTIONS } from "../examples";
 import examplesHtml from "../generated/examples.json";
 import { cssImports, exampleSource } from "../lib/example-code";
 import { ModeProvider } from "../model/mode";
+import { AnimatedRow } from "./animated-row";
 import { Controls } from "./controls";
 import { ExampleRow, Group } from "./example-row";
 import { Intro } from "./intro";
@@ -39,26 +40,34 @@ export function ShowcasePage() {
           {SECTIONS.map((section) => (
             <Group key={section.slug} slug={section.slug} title={section.title}>
               {section.components.map((doc) =>
-                doc.examples.map(({ file, title, about, Component, toast }) => (
-                  <ExampleRow
-                    key={file}
-                    group={doc.title}
-                    title={title}
-                    about={about}
-                    react={exampleSource(file)}
-                    html={HTML[file] ?? ""}
-                    imports={cssImports(doc.css)}
-                    extra={
-                      toast && (
-                        <ShowToast wait={toast === "wait"}>
-                          <Component />
-                        </ShowToast>
-                      )
-                    }
-                  >
-                    <Component />
-                  </ExampleRow>
-                )),
+                doc.examples.map(({ file, title, about, Component, toast, animate }) => {
+                  const row = {
+                    group: doc.title,
+                    title,
+                    about,
+                    react: exampleSource(file),
+                    html: HTML[file] ?? "",
+                    imports: cssImports(doc.css),
+                  };
+
+                  if (animate) return <AnimatedRow key={file} {...row} />;
+
+                  return (
+                    <ExampleRow
+                      key={file}
+                      {...row}
+                      extra={
+                        toast && (
+                          <ShowToast wait={toast === "wait"}>
+                            <Component />
+                          </ShowToast>
+                        )
+                      }
+                    >
+                      <Component />
+                    </ExampleRow>
+                  );
+                }),
               )}
             </Group>
           ))}

@@ -1,4 +1,5 @@
-/* ProgressRing: a ring filled to a value. Spinner: the same ring, running. Both take the text color. */
+/* ProgressRing: a ring filled to a value. Spinner: the same ring, running. ProgressTile: 100 squares filled to a
+ * value. The rings take the text color; the tile's squares are the text color, filled in the accent. */
 @layer boxy.components {
   .boxy-progress-ring,
   .boxy-spinner {
@@ -43,6 +44,48 @@
   @media (prefers-reduced-motion: reduce) {
     .boxy-spinner {
       animation-duration: 3s;
+    }
+  }
+
+  /* Ten by ten, filled row by row from the top left: one square a percent. As big as a Tile. */
+  .boxy-progress-tile {
+    display: inline-grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: calc(var(--boxy-space) / 2);
+    width: var(--boxy-tile-size);
+  }
+
+  /* Twenty by ten, as wide as a wide Tile: two Tiles and the gap between them. */
+  .boxy-progress-tile-wide {
+    grid-template-columns: repeat(20, 1fr);
+    width: calc(var(--boxy-tile-size) * 2 + var(--boxy-space-2));
+  }
+
+  .boxy-progress-tile-cell {
+    aspect-ratio: 1;
+    background: currentcolor;
+  }
+
+  .boxy-progress-tile-cell[data-state="filled"] {
+    background: var(--boxy-accent);
+  }
+
+  /* The last few filled while the work goes on, soft and beaming up to the accent. Each starts as it fills,
+   * so a run of them shimmers. */
+  .boxy-progress-tile-cell[data-state="recent"] {
+    background: var(--boxy-accent-soft);
+    animation: boxy-progress-tile-beam 0.6s ease-in-out infinite alternate;
+  }
+
+  @keyframes boxy-progress-tile-beam {
+    to {
+      background: var(--boxy-accent);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .boxy-progress-tile-cell[data-state="recent"] {
+      animation: none;
     }
   }
 }

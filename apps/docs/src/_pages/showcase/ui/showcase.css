@@ -160,6 +160,7 @@
   display: grid;
   align-content: start;
   justify-items: end;
+  gap: var(--boxy-space-4);
   min-width: 0;
   padding: var(--boxy-space-8);
 

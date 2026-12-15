@@ -1,5 +1,12 @@
 # boxykit
 
+## Next
+
+- Alert and Toast: the page's colors with a 1px outline (`--boxy-outline`), no longer the inverted band; an Alert's title is in the tone, set like a Tile's label (was small mono capitals), and its dot is a square. Breaking: Alert's `look` prop, the `AlertLook` type and `boxy-alert-light` are gone (every Alert is what `look="light"` was).
+- Checkbox, Radio: filled with the accent when on (was the text color), as is a Checkbox's indeterminate half. Radio is a square like the Checkbox.
+- ToggleGroup: `size="small"` (36px, `--boxy-control-small`, `boxy-toggle-group-small`); the plain one stays 44px.
+- ProgressTile: 100 squares in a Tile's size (`boxy-progress-tile`, `boxy-progress-tile-cell`) in the text color, filled in the accent row by row from the top left to a 0–1 value, one a percent; `wide` makes it 200 squares as wide as a wide Tile (`boxy-progress-tile-wide`); `unfinished` makes the last twentieth filled the soft accent, beaming (`--boxy-accent-soft`, `data-state="recent"`) and sets `aria-busy`.
+
 ## 0.5.0
 
 - Fields on a line. Input, Textarea, Select, NumberInput and the Dropdown's field lose their box: the value sits on a 1px line, flush with the caption over it, like a LabelRow. Hover turns the line yellow (2px); focus makes it a thicker yellow bar; invalid turns it red (and stays red under the yellow bar while focused). The muted Input keeps its fill and gets the line only with focus or a mistake. NumberInput's value is on the left now, in tabular digits. Tokens: `--boxy-field-line`, `-hover`, `-focus`, `-invalid` and `-invalid-focus`.

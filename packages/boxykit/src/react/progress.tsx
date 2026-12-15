@@ -71,3 +71,55 @@ export function Spinner({
     </svg>
   );
 }
+
+const CELLS = 100;
+// A twentieth of the squares beam while unfinished: the last 5, or 10 in a wide one.
+const RECENT_SHARE = 20;
+
+function cellState(index: number, filled: number, recent: number): string | undefined {
+  if (index >= filled) return undefined;
+
+  if (index >= filled - recent) return "recent";
+
+  return "filled";
+}
+
+/**
+ * 100 squares in the text color, filled in the accent row by row from the top left to `value` (0–1), one a percent;
+ * `title` says what it means. `wide`: 200 of them, twice as wide, like a wide Tile. `unfinished`: the work goes on,
+ * so the last few filled are the soft accent, beaming.
+ */
+export function ProgressTile({
+  className,
+  value,
+  title,
+  wide = false,
+  unfinished = false,
+}: {
+  className?: string;
+  value: number;
+  title: string;
+  wide?: boolean;
+  unfinished?: boolean;
+}): ReactElement {
+  const share = Math.min(Math.max(value, 0), 1);
+  const cells = wide ? CELLS * 2 : CELLS;
+  const filled = Math.round(share * cells);
+  const recent = unfinished ? cells / RECENT_SHARE : 0;
+
+  return (
+    <div
+      className={classNames("boxy-progress-tile", wide && "boxy-progress-tile-wide", className)}
+      role="progressbar"
+      aria-label={title}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(share * 100)}
+      aria-busy={unfinished || undefined}
+    >
+      {Array.from({ length: cells }, (_, index) => (
+        <span key={index} className="boxy-progress-tile-cell" data-state={cellState(index, filled, recent)} />
+      ))}
+    </div>
+  );
+}
